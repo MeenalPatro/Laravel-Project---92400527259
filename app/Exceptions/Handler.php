@@ -3,6 +3,8 @@
 namespace App\Exceptions;
 
 use Illuminate\Foundation\Exceptions\Handler as ExceptionHandler;
+use Illuminate\Http\Exceptions\ThrottleRequestsException;
+use Illuminate\Session\TokenMismatchException;
 use Throwable;
 
 class Handler extends ExceptionHandler
@@ -25,6 +27,21 @@ class Handler extends ExceptionHandler
     {
         $this->reportable(function (Throwable $e) {
             //
+        });
+
+        $this->renderable(function (TokenMismatchException $e, $request) {
+            if ($request->expectsJson()) return null;
+            if ($request->is('logout')) {
+                return redirect()->route('home')->with('success', 'You have been signed out.');
+            }
+            return redirect()->back()->withInput($request->except('password', 'password_confirmation'))
+                ->with('error', 'Your session refreshed. Please submit again.');
+        });
+
+        $this->renderable(function (ThrottleRequestsException $e, $request) {
+            if ($request->expectsJson()) return null;
+            return redirect()->back()->withInput($request->except('password', 'password_confirmation'))
+                ->with('error', 'Too many quick attempts. Please wait a few seconds and try again.');
         });
     }
 }
