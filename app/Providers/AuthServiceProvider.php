@@ -2,7 +2,9 @@
 
 namespace App\Providers;
 
+use App\Models\DnsRecord;
 use App\Models\DomainRecord;
+use App\Policies\DnsRecordPolicy;
 use App\Policies\DomainRecordPolicy;
 use Illuminate\Foundation\Support\Providers\AuthServiceProvider as ServiceProvider;
 
@@ -15,6 +17,7 @@ class AuthServiceProvider extends ServiceProvider
      */
     protected $policies = [
         DomainRecord::class => DomainRecordPolicy::class,
+        DnsRecord::class => DnsRecordPolicy::class,
     ];
 
     /**
