@@ -4,12 +4,17 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
+    <meta name="db-textures-url" content="{{ asset('images/textures') }}">
     <title>@yield('title', 'DomainBloom') · DomainBloom</title>
     <meta name="description" content="DomainBloom keeps your digital world organized, beautifully.">
     <link rel="stylesheet" href="{{ asset('css/domainbloom.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/domainbloom-3d.css') }}">
     <script src="{{ asset('js/domainbloom.js') }}" defer></script>
+    <script src="{{ asset('js/domainbloom-3d.js') }}" defer></script>
 </head>
 <body class="public-body">
+    <x-page-loader />
+    <script>(function(){var l=document.getElementById('db-page-loader');if(!l)return;var h=function(){l.classList.remove('is-active');l.classList.add('is-hidden');};if(document.readyState!=='loading'){h();}else{document.addEventListener('DOMContentLoaded',h,{once:true});}window.addEventListener('pageshow',h);setTimeout(h,1200);})();</script>
     <header class="site-header">
         <div class="container nav-wrap">
             <a class="brand" href="{{ route('home') }}" aria-label="DomainBloom home"><span class="brand-mark">✿</span><span>Domain<span class="brand-soft">Bloom</span><small>Manage your digital world, beautifully.</small></span></a>
