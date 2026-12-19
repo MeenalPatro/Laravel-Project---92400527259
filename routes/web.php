@@ -5,9 +5,11 @@ use App\Http\Controllers\ContactController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
+use App\Http\Controllers\Admin\DnsRecordController as AdminDnsRecordController;
 use App\Http\Controllers\Admin\DomainController as AdminDomainController;
 use App\Http\Controllers\Admin\UserController as AdminUserController;
 use App\Http\Controllers\User\DashboardController as UserDashboardController;
+use App\Http\Controllers\User\DnsRecordController as UserDnsRecordController;
 use App\Http\Controllers\User\DomainController as UserDomainController;
 use Illuminate\Support\Facades\Route;
 
@@ -17,10 +19,11 @@ Route::view('/about', 'pages.about')->name('about');
 Route::view('/features', 'pages.features')->name('features');
 
 Route::middleware('guest')->group(function () {
+    $authThrottle = app()->isLocal() ? 'throttle:60,1' : 'throttle:6,1';
     Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
-    Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:6,1')->name('login.store');
+    Route::post('/login', [AuthController::class, 'login'])->middleware($authThrottle)->name('login.store');
     Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
-    Route::post('/register', [AuthController::class, 'register'])->middleware('throttle:6,1')->name('register.store');
+    Route::post('/register', [AuthController::class, 'register'])->middleware($authThrottle)->name('register.store');
 });
 
 Route::middleware('auth')->group(function () {
@@ -38,12 +41,14 @@ Route::middleware('auth')->group(function () {
     Route::prefix('admin')->name('admin.')->middleware('role:admin')->group(function () {
         Route::get('/', AdminDashboardController::class)->name('dashboard');
         Route::resource('domains', AdminDomainController::class);
+        Route::resource('dns-records', AdminDnsRecordController::class)->parameters(['dns-records' => 'dnsRecord']);
         Route::resource('users', AdminUserController::class)->except(['create', 'store']);
     });
 
     Route::prefix('user')->name('user.')->middleware('role:user')->group(function () {
         Route::get('/', UserDashboardController::class)->name('dashboard');
         Route::resource('domains', UserDomainController::class)->parameters(['domains' => 'domain']);
+        Route::resource('dns-records', UserDnsRecordController::class)->parameters(['dns-records' => 'dnsRecord']);
     });
 });
 
