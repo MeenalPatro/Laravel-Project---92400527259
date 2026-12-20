@@ -1,0 +1,28 @@
+<?php $__env->startSection('title', 'Manage domains'); ?>
+<?php $__env->startSection('crumb', 'Manage domains'); ?>
+<?php $__env->startSection('content'); ?>
+<div class="page-heading"><div><span class="eyebrow">DOMAIN LIBRARY</span><h1>Manage domains <span class="heading-flower">✿</span></h1><p>Review records across all DomainBloom accounts.</p></div><a class="button" href="<?php echo e(route('admin.domains.create')); ?>">＋ Add a record</a></div>
+<section class="panel-card list-card"><form class="filter-bar admin-filter-bar" method="get"><div class="search-field"><span>⌕</span><input name="q" value="<?php echo e(request('q')); ?>" placeholder="Search domains, owners, registrars…" aria-label="Search records"></div><select name="user_id" aria-label="Filter by owner"><option value="">All owners</option><?php $__currentLoopData = $users; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $owner): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?><option value="<?php echo e($owner->id); ?>" <?php if((string)request('user_id')===(string)$owner->id): echo 'selected'; endif; ?>><?php echo e($owner->name); ?></option><?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?></select><select name="status" aria-label="Filter by status"><option value="">Any status</option><?php $__currentLoopData = ['active'=>'Active','pending'=>'Pending','inactive'=>'Inactive']; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $value=>$label): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?><option value="<?php echo e($value); ?>" <?php if(request('status')===$value): echo 'selected'; endif; ?>><?php echo e($label); ?></option><?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?></select><select name="registrar" aria-label="Filter by registrar"><option value="">Any registrar</option><?php $__currentLoopData = $registrars; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $registrar): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?><option value="<?php echo e($registrar); ?>" <?php if(request('registrar')===$registrar): echo 'selected'; endif; ?>><?php echo e($registrar); ?></option><?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?></select><select name="expiry" aria-label="Filter by expiry"><option value="">Any expiry</option><option value="soon" <?php if(request('expiry')==='soon'): echo 'selected'; endif; ?>>Expiring in 30 days</option><option value="expired" <?php if(request('expiry')==='expired'): echo 'selected'; endif; ?>>Expired</option><option value="upcoming" <?php if(request('expiry')==='upcoming'): echo 'selected'; endif; ?>>More than 30 days</option></select><select name="sort" aria-label="Sort records"><option value="created" <?php if(request('sort','created')==='created'): echo 'selected'; endif; ?>>Recently added</option><option value="name" <?php if(request('sort')==='name'): echo 'selected'; endif; ?>>Domain name</option><option value="expiry" <?php if(request('sort')==='expiry'): echo 'selected'; endif; ?>>Expiry date</option></select><button class="button button-filter" type="submit">Apply</button></form>
+<div class="list-summary"><span><?php echo e($records->total()); ?> <?php echo e(\Illuminate\Support\Str::plural('record', $records->total())); ?></span><?php if(request()->query()): ?><a href="<?php echo e(route('admin.domains.index')); ?>">Clear filters</a><?php endif; ?></div><?php if (isset($component)) { $__componentOriginal634c572faa405ad1068fe7673915c0b7 = $component; } ?>
+<?php if (isset($attributes)) { $__attributesOriginal634c572faa405ad1068fe7673915c0b7 = $attributes; } ?>
+<?php $component = Illuminate\View\AnonymousComponent::resolve(['view' => 'components.domain-table','data' => ['records' => $records,'admin' => true]] + (isset($attributes) && $attributes instanceof Illuminate\View\ComponentAttributeBag ? (array) $attributes->getIterator() : [])); ?>
+<?php $component->withName('domain-table'); ?>
+<?php if ($component->shouldRender()): ?>
+<?php $__env->startComponent($component->resolveView(), $component->data()); ?>
+<?php if (isset($attributes) && $attributes instanceof Illuminate\View\ComponentAttributeBag && $constructor = (new ReflectionClass(Illuminate\View\AnonymousComponent::class))->getConstructor()): ?>
+<?php $attributes = $attributes->except(collect($constructor->getParameters())->map->getName()->all()); ?>
+<?php endif; ?>
+<?php $component->withAttributes(['records' => \Illuminate\View\Compilers\BladeCompiler::sanitizeComponentAttribute($records),'admin' => true]); ?>
+<?php echo $__env->renderComponent(); ?>
+<?php endif; ?>
+<?php if (isset($__attributesOriginal634c572faa405ad1068fe7673915c0b7)): ?>
+<?php $attributes = $__attributesOriginal634c572faa405ad1068fe7673915c0b7; ?>
+<?php unset($__attributesOriginal634c572faa405ad1068fe7673915c0b7); ?>
+<?php endif; ?>
+<?php if (isset($__componentOriginal634c572faa405ad1068fe7673915c0b7)): ?>
+<?php $component = $__componentOriginal634c572faa405ad1068fe7673915c0b7; ?>
+<?php unset($__componentOriginal634c572faa405ad1068fe7673915c0b7); ?>
+<?php endif; ?><?php if($records->hasPages()): ?><div class="pagination-wrap"><?php echo e($records->links()); ?></div><?php endif; ?></section>
+<?php $__env->stopSection(); ?>
+
+<?php echo $__env->make('layouts.panel', \Illuminate\Support\Arr::except(get_defined_vars(), ['__data', '__path']))->render(); ?><?php /**PATH A:\laragon\www\DomainManagementSystem\resources\views/admin/domains/index.blade.php ENDPATH**/ ?>

@@ -4,12 +4,36 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="<?php echo e(csrf_token()); ?>">
+    <meta name="db-textures-url" content="<?php echo e(asset('images/textures')); ?>">
     <title><?php echo $__env->yieldContent('title', 'DomainBloom'); ?> · DomainBloom</title>
     <meta name="description" content="DomainBloom keeps your digital world organized, beautifully.">
     <link rel="stylesheet" href="<?php echo e(asset('css/domainbloom.css')); ?>">
+    <link rel="stylesheet" href="<?php echo e(asset('css/domainbloom-3d.css')); ?>">
     <script src="<?php echo e(asset('js/domainbloom.js')); ?>" defer></script>
+    <script src="<?php echo e(asset('js/domainbloom-3d.js')); ?>" defer></script>
 </head>
 <body class="public-body">
+    <?php if (isset($component)) { $__componentOriginal4d6bed2ebceb29e0a9932fbda627422a = $component; } ?>
+<?php if (isset($attributes)) { $__attributesOriginal4d6bed2ebceb29e0a9932fbda627422a = $attributes; } ?>
+<?php $component = Illuminate\View\AnonymousComponent::resolve(['view' => 'components.page-loader','data' => []] + (isset($attributes) && $attributes instanceof Illuminate\View\ComponentAttributeBag ? (array) $attributes->getIterator() : [])); ?>
+<?php $component->withName('page-loader'); ?>
+<?php if ($component->shouldRender()): ?>
+<?php $__env->startComponent($component->resolveView(), $component->data()); ?>
+<?php if (isset($attributes) && $attributes instanceof Illuminate\View\ComponentAttributeBag && $constructor = (new ReflectionClass(Illuminate\View\AnonymousComponent::class))->getConstructor()): ?>
+<?php $attributes = $attributes->except(collect($constructor->getParameters())->map->getName()->all()); ?>
+<?php endif; ?>
+<?php $component->withAttributes([]); ?>
+<?php echo $__env->renderComponent(); ?>
+<?php endif; ?>
+<?php if (isset($__attributesOriginal4d6bed2ebceb29e0a9932fbda627422a)): ?>
+<?php $attributes = $__attributesOriginal4d6bed2ebceb29e0a9932fbda627422a; ?>
+<?php unset($__attributesOriginal4d6bed2ebceb29e0a9932fbda627422a); ?>
+<?php endif; ?>
+<?php if (isset($__componentOriginal4d6bed2ebceb29e0a9932fbda627422a)): ?>
+<?php $component = $__componentOriginal4d6bed2ebceb29e0a9932fbda627422a; ?>
+<?php unset($__componentOriginal4d6bed2ebceb29e0a9932fbda627422a); ?>
+<?php endif; ?>
+    <script>(function(){var l=document.getElementById('db-page-loader');if(!l)return;var h=function(){l.classList.remove('is-active');l.classList.add('is-hidden');};if(document.readyState!=='loading'){h();}else{document.addEventListener('DOMContentLoaded',h,{once:true});}window.addEventListener('pageshow',h);setTimeout(h,1200);})();</script>
     <header class="site-header">
         <div class="container nav-wrap">
             <a class="brand" href="<?php echo e(route('home')); ?>" aria-label="DomainBloom home"><span class="brand-mark">✿</span><span>Domain<span class="brand-soft">Bloom</span><small>Manage your digital world, beautifully.</small></span></a>

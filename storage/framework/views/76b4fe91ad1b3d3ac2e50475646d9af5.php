@@ -1,0 +1,2 @@
+<div class="empty-state"><span class="empty-illustration" aria-hidden="true"><?php echo e($icon ?? '🌷'); ?></span><h3><?php echo e($title ?? 'Nothing here just yet'); ?></h3><p><?php echo e($description ?? 'When you add something, it will bloom here.'); ?></p><?php if(isset($action)): ?><a class="button" href="<?php echo e($action); ?>"><?php echo e($actionLabel ?? 'Get started'); ?></a><?php endif; ?></div>
+<?php /**PATH A:\laragon\www\DomainManagementSystem\resources\views/components/empty-state.blade.php ENDPATH**/ ?>

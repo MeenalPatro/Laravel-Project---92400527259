@@ -1,0 +1,4 @@
+<?php $__env->startSection('title', 'Access unavailable'); ?>
+<?php $__env->startSection('content'); ?><section class="error-page"><span class="error-flower">🌷</span><span class="eyebrow">THIS SPACE IS PRIVATE</span><h1>403 <em>·</em> Not this time</h1><p>You don’t have permission to view this page. Let’s take you somewhere that’s yours.</p><a class="button" href="<?php echo e(auth()->check() ? route(auth()->user()->isAdmin() ? 'admin.dashboard' : 'user.dashboard') : route('home')); ?>">Back to your garden <span>→</span></a></section><?php $__env->stopSection(); ?>
+
+<?php echo $__env->make('layouts.app', \Illuminate\Support\Arr::except(get_defined_vars(), ['__data', '__path']))->render(); ?><?php /**PATH A:\laragon\www\DomainManagementSystem\resources\views/errors/403.blade.php ENDPATH**/ ?>

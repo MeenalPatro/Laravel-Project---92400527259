@@ -1,0 +1,4 @@
+<?php $__env->startSection('title', 'Page not found'); ?>
+<?php $__env->startSection('content'); ?><section class="error-page"><span class="error-flower">✿</span><span class="eyebrow">A LITTLE DETOUR</span><h1>404 <em>·</em> Page not found</h1><p>We couldn’t find that page. It may have moved, or the link may need a refresh.</p><a class="button" href="<?php echo e(route('home')); ?>">Back to DomainBloom <span>→</span></a></section><?php $__env->stopSection(); ?>
+
+<?php echo $__env->make('layouts.app', \Illuminate\Support\Arr::except(get_defined_vars(), ['__data', '__path']))->render(); ?><?php /**PATH A:\laragon\www\DomainManagementSystem\resources\views/errors/404.blade.php ENDPATH**/ ?>
